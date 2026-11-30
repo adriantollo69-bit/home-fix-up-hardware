@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Home Fix Up Hardware"
+description = "A Nairobi hardware storefront for exploring home repair essentials, building a basket, and placing an order through WhatsApp."
+version = "1.0.0"
+id = "artifacts/hardware-storefront"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23192
+
+[services.development]
+run = "pnpm --filter @workspace/hardware-storefront run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/hardware-storefront", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/hardware-storefront/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23192"
+BASE_PATH = "/"
